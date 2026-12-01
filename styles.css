@@ -361,3 +361,8 @@ h1 .d1>span{animation-delay:0ms}h1 .d2>span{animation-delay:60ms}h1 .d3>span{ani
 .scorecard dd.z{color:var(--p-perf)}
 .sc-foot{margin:14px 0 0;font-size:13px;color:var(--muted)}
 @media (max-width:480px){.scorecard dl>div{flex-direction:column;gap:4px}.scorecard dd{text-align:left}}
+
+.proj-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px}
+.proj-soon{font:500 12px "Geist Mono","Geist Mono Fallback",monospace;color:var(--muted);letter-spacing:.04em;padding:0 6px}
+.proj-title{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.proj-title:hover{background-size:100% 1px}

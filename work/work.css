@@ -99,3 +99,5 @@
 @media (max-width: 600px) {
   .case-domain-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+.case-live { margin: 28px 0 0; }
