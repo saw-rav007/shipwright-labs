@@ -1,6 +1,6 @@
 {
   "bulwark": {
-    "live": null,
+    "live": "https://shipwright-bulwark.netlify.app",
     "repo": "https://github.com/saw-rav007/bulwark"
   },
   "ledgerline": {
