@@ -236,7 +236,7 @@
   // Started after load + idle so the shader never competes with first paint or LCP.
   const cv = $('#field');
   function startField() {
-  const gl = cv && (cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }));
+  const gl = cv && (cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }));
   if (gl) {
     const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     const fs = `precision mediump float;
