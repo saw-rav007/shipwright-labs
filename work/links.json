@@ -4,7 +4,7 @@
     "repo": "https://github.com/saw-rav007/bulwark"
   },
   "ledgerline": {
-    "live": null,
+    "live": "https://shipwright-ledgerline.netlify.app",
     "repo": "https://github.com/saw-rav007/ledgerline"
   },
   "tracebook": {
