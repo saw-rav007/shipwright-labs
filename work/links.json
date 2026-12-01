@@ -12,7 +12,7 @@
     "repo": "https://github.com/saw-rav007/tracebook"
   },
   "prism": {
-    "live": null,
+    "live": "https://shipwright-prism.netlify.app",
     "repo": "https://github.com/saw-rav007/prism"
   },
   "aurora": {
