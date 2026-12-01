@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>TraceBook | Shipwright Labs</title>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body class="case-study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="../index.html">Shipwright Labs</a>
+    <a class="btn ghost sm" href="../index.html#work">Back to work</a>
+  </nav>
+</header>
+<main class="wrap case-main" id="main">
+  <div class="case-title">
+    <p class="eyebrow">Concept build · synthetic data</p>
+    <h1>TraceBook</h1>
+  </div>
+  <section aria-labelledby="problem">
+    <h2 id="problem">Problem</h2>
+    <p>When an assistant proposes how to record an invoice, finance teams need to see where the figures came from, which checks ran and who approved the posting.</p>
+  </section>
+  <section aria-labelledby="build">
+    <h2 id="build">What we built</h2>
+    <p>We built an invoice intake workflow with a mock extraction model, checks for totals and duplicates, and a human review queue. Each decision is recorded in a tamper-evident log with signed checkpoints. Reviewers can export the evidence and verify it offline.</p>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured proof</h2>
+    <dl class="case-meta">
+      <div><dt>Commit</dt><dd class="mono">1a45508</dd></div>
+      <div><dt>Generated</dt><dd><time datetime="2026-11-30T20:40:46.707Z">2026-11-30</time></dd></div>
+      <div><dt>Environment</dt><dd>local production build (next start), PGlite in-process, Lighthouse 12.6.0 simulated mobile, median of 5</dd></div>
+    </dl>
+    <div class="case-cards">
+        <div class="case-card card">
+          <h3>Tests</h3>
+          <dl class="case-metrics">
+            <div><dt>Unit</dt><dd>208</dd></div>
+            <div><dt>End-to-end</dt><dd>16</dd></div>
+            <div><dt>Passed</dt><dd>224</dd></div>
+            <div><dt>Failed</dt><dd>0</dd></div>
+            <div><dt>Line coverage</dt><dd>92.41%</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Lighthouse mobile median</h3>
+          <dl class="case-metrics">
+            <div><dt>Runs</dt><dd>5</dd></div>
+            <div><dt>Performance</dt><dd>100</dd></div>
+            <div><dt>Accessibility</dt><dd>100</dd></div>
+            <div><dt>Best practices</dt><dd>96</dd></div>
+            <div><dt>SEO</dt><dd>90</dd></div>
+            <div><dt>Largest Contentful Paint (LCP)</dt><dd>1.77 s</dd></div>
+            <div><dt>Cumulative Layout Shift (CLS)</dt><dd>0</dd></div>
+            <div><dt>Total Blocking Time</dt><dd>62.6205 ms</dd></div>
+            <div><dt>JavaScript (gzip)</dt><dd>108.1 KB</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Security</h3>
+          <dl class="case-metrics">
+            <div><dt>Header checks true</dt><dd>7</dd></div>
+            <div><dt>Header checks false</dt><dd>0</dd></div>
+            <div><dt>npm audit high or critical</dt><dd>0</dd></div>
+            <div><dt>Semgrep findings</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+    </div>
+    <div class="case-card card">
+      <h3>Showcase metrics</h3>
+      <dl class="case-domain">
+          <div class="case-domain-row">
+            <dt>Tamper Cases</dt>
+            <dd class="mono">1,000 cases</dd>
+            <dd class="case-method">Ran the seeded tamper suite against synthetic signed evidence packs.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Tamper Detected</dt>
+            <dd class="mono">1,000 cases</dd>
+            <dd class="case-method">Counted detectable tamper cases rejected by the verifier.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Tamper First Bad Seq Correct</dt>
+            <dd class="mono">1,000 cases</dd>
+            <dd class="case-method">Compared each detected case’s reported first bad sequence with the expected sequence.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Checkpoint Forgery Cases</dt>
+            <dd class="mono">293 cases</dd>
+            <dd class="case-method">Counted checkpoint forgery cases exercised by the seeded suite.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Checkpoint Forgery Detected</dt>
+            <dd class="mono">293 cases</dd>
+            <dd class="case-method">Counted checkpoint forgery cases rejected by the verifier.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Truncation Detected</dt>
+            <dd class="mono">59 cases</dd>
+            <dd class="case-method">Counted detected signed-tail truncations across 59 cases.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Tamper False Alarms</dt>
+            <dd class="mono">0/100 cases</dd>
+            <dd class="case-method">Counted intact control packs rejected by the verifier.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Undetectable Window Cases</dt>
+            <dd class="mono">12/12 undetected (expected) cases</dd>
+            <dd class="case-method">owner-level rewrite of events newer than the last checkpoint before any signed head covers them, then export; a known limit, never counted as detected</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Export Verifies</dt>
+            <dd class="mono">true boolean</dd>
+            <dd class="case-method">Ran the exported standalone verifier in a fresh temporary directory with a pinned signing key and an environment containing only PATH.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Pack Byte Flips Detected</dt>
+            <dd class="mono">200 cases</dd>
+            <dd class="case-method">Verified 200 independent single-byte changes spread across the ZIP and its final 22 bytes in process.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Events In Demo Dataset</dt>
+            <dd class="mono">1,100 events</dd>
+            <dd class="case-method">Read the head sequence from the full demo export manifest before ingesting benchmark events.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Ingest Events Per Sec</dt>
+            <dd class="mono">5,648.125827592 events/s</dd>
+            <dd class="case-method">Took the faster of the one-sender (5648.1 events/s) and four-sender (3907.5 events/s) measurements, each timed over 40 batches of 500 accepted events after two warm-up batches.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Ingest latency at the ninety-fifth percentile</dt>
+            <dd class="mono">19.1378 ms</dd>
+            <dd class="case-method">Measured the nearest-rank 95th percentile of 300 sequential single-event HTTP round trips.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Ingest latency at the fiftieth percentile</dt>
+            <dd class="mono">13.3471 ms</dd>
+            <dd class="case-method">Measured the nearest-rank 50th percentile of 300 sequential single-event HTTP round trips.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Redaction Tests</dt>
+            <dd class="mono">38 tests</dd>
+            <dd class="case-method">Counted Vitest assertion results in tests/redaction.test.ts.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Invalid Postings Committed</dt>
+            <dd class="mono">0 postings</dd>
+            <dd class="case-method">Checked committed postings for invalid scenarios, deviations from truth, and missing traced approvals.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Invalid Scenarios Tested</dt>
+            <dd class="mono">78 scenarios</dd>
+            <dd class="case-method">Counted invalid scenarios in the seeded synthetic inbox used by the scorecard.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Valid Processed Correctly</dt>
+            <dd class="mono">120 invoices</dd>
+            <dd class="case-method">Counted valid scenarios with exactly one posting matching fixture truth.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Valid Tested</dt>
+            <dd class="mono">120 invoices</dd>
+            <dd class="case-method">Counted valid scenarios in the seeded synthetic inbox used by the scorecard.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Duplicate Postings After Replay</dt>
+            <dd class="mono">0 postings</dd>
+            <dd class="case-method">Counted extra postings after replaying the full synthetic inbox and scripted reviews.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Trace Coverage</dt>
+            <dd class="mono">268/268 traces</dd>
+            <dd class="case-method">Counted complete traces for posting attempts and committed postings in the scorecard.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Invoice latency at the ninety-fifth percentile</dt>
+            <dd class="mono">48.0793 ms</dd>
+            <dd class="case-method">Measured the 95th percentile of initial invoice processing time through proposal and checks, excluding reviewer wait.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Cost Per Accepted Invoice Estimate</dt>
+            <dd class="mono">0.005690725 USD (estimate)</dd>
+            <dd class="case-method">Priced mock northbeam-extractor-mock v1 usage (21749 input and 41176 output tokens) at the scorecard’s illustrative rates of USD 3 per million input and USD 15 per million output tokens, then divided by 120 accepted invoices to estimate cost without real spend.</dd>
+          </div>
+      </dl>
+    </div>
+    <div class="cta">
+      <button class="btn ghost" type="button" disabled>Live demo coming</button>
+      <a class="btn ghost" href="https://github.com/saw-rav007/tracebook">Read the code</a>
+    </div>
+  </section>
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify it yourself</h2>
+    <p>Run the npm commands from the cloned repository.</p>
+    <pre class="case-commands card"><code>git clone https://github.com/saw-rav007/tracebook
+npm ci
+npm test
+npm run proof</code></pre>
+  </section>
+</main>
+</body>
+</html>

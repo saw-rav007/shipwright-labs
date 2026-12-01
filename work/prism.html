@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Prism | Shipwright Labs</title>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body class="case-study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="../index.html">Shipwright Labs</a>
+    <a class="btn ghost sm" href="../index.html#work">Back to work</a>
+  </nav>
+</header>
+<main class="wrap case-main" id="main">
+  <div class="case-title">
+    <p class="eyebrow">Concept build · synthetic data</p>
+    <h1>Prism</h1>
+  </div>
+  <section aria-labelledby="problem">
+    <h2 id="problem">Problem</h2>
+    <p>Shoppers refine a large catalogue by filtering and searching, and slow responses lose sales. A storefront also has to look like each brand, not like a template.</p>
+  </section>
+  <section aria-labelledby="build">
+    <h2 id="build">What we built</h2>
+    <p>We built a storefront engine with three brand themes sharing one codebase. The first listing page is rendered on the server. A compressed catalogue index then loads in the background and a web worker answers filter and search queries, with the address bar as the shared state. The proof reports what passed and what missed, including a listing-page loading metric that misses its target.</p>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured proof</h2>
+    <dl class="case-meta">
+      <div><dt>Commit</dt><dd class="mono">491acbb</dd></div>
+      <div><dt>Generated</dt><dd><time datetime="2026-12-01T05:09:52.891Z">2026-12-01</time></dd></div>
+      <div><dt>Environment</dt><dd>Local production build with seeded PGlite. Lighthouse 12.6.0 simulated mobile, median of five per route, with the worst page median per metric. Machine-noise control run just before this proof: Ledgerline / scored Lighthouse mobile 99, matching its own committed proof (98), so the machine was quiet. jsKbInitialGz excludes Next&#39;s noModule legacy polyfills (earlier proofs counted them, ~39 KB gz). Listing LCP: see listingLcpRunsMs; simulated runs are not unimodal, so the median can move between runs.</dd></div>
+    </dl>
+    <div class="case-cards">
+        <div class="case-card card">
+          <h3>Tests</h3>
+          <dl class="case-metrics">
+            <div><dt>Unit</dt><dd>54</dd></div>
+            <div><dt>End-to-end</dt><dd>12</dd></div>
+            <div><dt>Passed</dt><dd>66</dd></div>
+            <div><dt>Failed</dt><dd>0</dd></div>
+            <div><dt>Line coverage</dt><dd>90.89%</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Lighthouse mobile median</h3>
+          <dl class="case-metrics">
+            <div><dt>Runs</dt><dd>5</dd></div>
+            <div><dt>Performance</dt><dd>96</dd></div>
+            <div><dt>Accessibility</dt><dd>100</dd></div>
+            <div><dt>Best practices</dt><dd>96</dd></div>
+            <div><dt>SEO</dt><dd>100</dd></div>
+            <div><dt>Largest Contentful Paint (LCP)</dt><dd>2.48 s</dd></div>
+            <div><dt>Cumulative Layout Shift (CLS)</dt><dd>0.000603626</dd></div>
+            <div><dt>Total Blocking Time</dt><dd>212.93165 ms</dd></div>
+            <div><dt>JavaScript (gzip)</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Security</h3>
+          <dl class="case-metrics">
+            <div><dt>Header checks true</dt><dd>6</dd></div>
+            <div><dt>Header checks false</dt><dd>0</dd></div>
+            <div><dt>npm audit high or critical</dt><dd>0</dd></div>
+            <div><dt>Semgrep findings</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+    </div>
+    <div class="case-card card">
+      <h3>Showcase metrics</h3>
+      <dl class="case-domain">
+          <div class="case-domain-row">
+            <dt>Skus</dt>
+            <dd class="mono">10,000 count</dd>
+            <dd class="case-method">Sum of decoded SKU rows across all shipped brand indexes.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Filter Compute latency at the ninety-fifth percentile</dt>
+            <dd class="mono">0.3627 ms</dd>
+            <dd class="case-method">Nearest-rank p95 of 500 seeded queries rotating through the shipped brand indexes. Timed only createEngine query calls under Node.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Inp Ms Throttled</dt>
+            <dd class="mono">40 ms</dd>
+            <dd class="case-method">Maximum Event Timing duration per interaction ID, then p98 after 20 scripted listing interactions with the worker ready and 4× CDP CPU throttling. Event Timing threshold 16 ms.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Index Kb Gz</dt>
+            <dd class="mono">44.8515625 KiB</dd>
+            <dd class="case-method">Largest shipped per-brand .idx.gz file measured on disk.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Listing Lcp Runs</dt>
+            <dd class="mono">2477, 2531, 2472, 2525, 1951 ms</dd>
+            <dd class="case-method">Simulated-mobile LCP of each of the five Lighthouse runs on the listing page; the runs are not unimodal, so the median can move between them.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Listing Lcp Observed</dt>
+            <dd class="mono">280 ms</dd>
+            <dd class="case-method">Median observed (unsimulated) LCP from the Lighthouse trace on the listing page, local machine.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Js Kb Initial Gz</dt>
+            <dd class="mono">140.133789063 KiB</dd>
+            <dd class="case-method">Summed gzip level 9 sizes of unique external script tags in the listing HTML, excluding noModule legacy polyfills.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Facet Count Property Tests</dt>
+            <dd class="mono">1,200 cases</dd>
+            <dd class="case-method">Sum of the seeded case counts named in the passing Vitest A5 property tests for all brands.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Themes</dt>
+            <dd class="mono">3 count</dd>
+            <dd class="case-method">Counted source theme JSON files in src/themes.</dd>
+          </div>
+      </dl>
+    </div>
+    <div class="cta">
+      <button class="btn ghost" type="button" disabled>Live demo coming</button>
+      <a class="btn ghost" href="https://github.com/saw-rav007/prism">Read the code</a>
+    </div>
+  </section>
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify it yourself</h2>
+    <p>Run the npm commands from the cloned repository.</p>
+    <pre class="case-commands card"><code>git clone https://github.com/saw-rav007/prism
+npm ci
+npm test
+npm run proof</code></pre>
+  </section>
+</main>
+</body>
+</html>

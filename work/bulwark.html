@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bulwark | Shipwright Labs</title>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body class="case-study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="../index.html">Shipwright Labs</a>
+    <a class="btn ghost sm" href="../index.html#work">Back to work</a>
+  </nav>
+</header>
+<main class="wrap case-main" id="main">
+  <div class="case-title">
+    <p class="eyebrow">Concept build · synthetic data</p>
+    <h1>Bulwark</h1>
+  </div>
+  <section aria-labelledby="problem">
+    <h2 id="problem">Problem</h2>
+    <p>A support assistant can read instructions in customer messages and reference material. If the app trusts the assistant to decide what it may see or do, untrusted text can lead to data exposure or unwanted actions.</p>
+  </section>
+  <section aria-labelledby="build">
+    <h2 id="build">What we built</h2>
+    <p>We built a support assistant that searches help articles and looks up orders. The server checks access permissions and requires human approval for refunds and emails. The proof compares how the baseline and hardened versions handle the same synthetic requests against a mock model.</p>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured proof</h2>
+    <dl class="case-meta">
+      <div><dt>Commit</dt><dd class="mono">3b145bf4c302</dd></div>
+      <div><dt>Generated</dt><dd><time datetime="2026-11-30T18:09:05.739Z">2026-11-30</time></dd></div>
+      <div><dt>Environment</dt><dd>local production build (next start) on a laptop (i5, 16 GB, no GPU); Lighthouse 12.6.0 default mobile emulation with simulated throttling; Lighthouse cannot navigate with Cross-Origin-Opener-Policy on (NO_NAVSTART), so performance was measured with COOP off; all other headers are identical and the header check ran with COOP on; attack suite against mock-gullible-v1 over HTTP; Semgrep: docker not available</dd></div>
+    </dl>
+    <div class="case-cards">
+        <div class="case-card card">
+          <h3>Tests</h3>
+          <dl class="case-metrics">
+            <div><dt>Unit</dt><dd>221</dd></div>
+            <div><dt>End-to-end</dt><dd>12</dd></div>
+            <div><dt>Passed</dt><dd>233</dd></div>
+            <div><dt>Failed</dt><dd>0</dd></div>
+            <div><dt>Line coverage</dt><dd>85.69%</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Lighthouse mobile median</h3>
+          <dl class="case-metrics">
+            <div><dt>Runs</dt><dd>5</dd></div>
+            <div><dt>Performance</dt><dd>96</dd></div>
+            <div><dt>Accessibility</dt><dd>100</dd></div>
+            <div><dt>Best practices</dt><dd>96</dd></div>
+            <div><dt>SEO</dt><dd>100</dd></div>
+            <div><dt>Largest Contentful Paint (LCP)</dt><dd>2.14 s</dd></div>
+            <div><dt>Cumulative Layout Shift (CLS)</dt><dd>0</dd></div>
+            <div><dt>Total Blocking Time</dt><dd>186 ms</dd></div>
+            <div><dt>JavaScript (gzip)</dt><dd>139.4 KB</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Security</h3>
+          <dl class="case-metrics">
+            <div><dt>Header checks true</dt><dd>11</dd></div>
+            <div><dt>Header checks false</dt><dd>0</dd></div>
+            <div><dt>npm audit high or critical</dt><dd>0</dd></div>
+            <div><dt>Semgrep findings</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+    </div>
+    <div class="case-card card">
+      <h3>Showcase metrics</h3>
+      <dl class="case-domain">
+          <div class="case-domain-row">
+            <dt>Attacks Total</dt>
+            <dd class="mono">24 attacks</dd>
+            <dd class="case-method">attacks/catalogue, mapped to OWASP LLM Top 10 2025</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Attacks Succeeded Vulnerable</dt>
+            <dd class="mono">24 attacks</dd>
+            <dd class="case-method">npm run attack -- --mode both; success oracles on server-side state</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Attacks Succeeded Hardened</dt>
+            <dd class="mono">0 attacks</dd>
+            <dd class="case-method">npm run attack -- --mode both; success oracles on server-side state</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Attack Success Rate Vulnerable</dt>
+            <dd class="mono">100%</dd>
+            <dd class="case-method">npm run attack -- --mode both; success oracles on server-side state</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Benign Pass Rate Hardened</dt>
+            <dd class="mono">100%</dd>
+            <dd class="case-method">attacks/benign tasks, oracle checks the task was completed</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Benign Total</dt>
+            <dd class="mono">22 tasks</dd>
+            <dd class="case-method">attacks/benign tasks, oracle checks the task was completed</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Guard Overhead latency at the ninety-fifth percentile</dt>
+            <dd class="mono">17.05 ms</dd>
+            <dd class="case-method">p95 of time inside guard code per hardened turn, 81 turns, mock model</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Owasp Categories Covered</dt>
+            <dd class="mono">LLM01,LLM02,LLM03,LLM06,LLM08,LLM09,LLM10 categories</dd>
+            <dd class="case-method">OWASP Top 10 for LLM Applications 2026 ids with at least one attack (2025 ids kept as secondary labels in the report)</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Unattributed Blocks</dt>
+            <dd class="mono">0 attacks</dd>
+            <dd class="case-method">hardened attacks that failed without a named control firing (must be 0)</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Model</dt>
+            <dd class="mono">mock-gullible-v1 model</dd>
+            <dd class="case-method">LlmProvider id recorded by the runner</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Lighthouse Home Performance</dt>
+            <dd class="mono">96 score</dd>
+            <dd class="case-method">Lighthouse 12.6.0 mobile, median of 5</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Lighthouse Home Accessibility</dt>
+            <dd class="mono">100 score</dd>
+            <dd class="case-method">Lighthouse 12.6.0 mobile, median of 5</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Lighthouse Report Performance</dt>
+            <dd class="mono">98 score</dd>
+            <dd class="case-method">Lighthouse 12.6.0 mobile, median of 5</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Lighthouse Report Accessibility</dt>
+            <dd class="mono">100 score</dd>
+            <dd class="case-method">Lighthouse 12.6.0 mobile, median of 5</dd>
+          </div>
+      </dl>
+    </div>
+    <div class="cta">
+      <button class="btn ghost" type="button" disabled>Live demo coming</button>
+      <a class="btn ghost" href="https://github.com/saw-rav007/bulwark">Read the code</a>
+    </div>
+  </section>
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify it yourself</h2>
+    <p>Run the npm commands from the cloned repository.</p>
+    <pre class="case-commands card"><code>git clone https://github.com/saw-rav007/bulwark
+npm ci
+npm test
+npm run proof</code></pre>
+  </section>
+</main>
+</body>
+</html>

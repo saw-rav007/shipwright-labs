@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aurora | Shipwright Labs</title>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body class="case-study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="../index.html">Shipwright Labs</a>
+    <a class="btn ghost sm" href="../index.html#work">Back to work</a>
+  </nav>
+</header>
+<main class="wrap case-main" id="main">
+  <div class="case-title">
+    <p class="eyebrow">Concept build · synthetic data</p>
+    <h1>Aurora</h1>
+  </div>
+  <section aria-labelledby="problem">
+    <h2 id="problem">Problem</h2>
+    <p>Brands want launch sites with WebGL, scroll storytelling and rich motion, but many of those sites are slow on a mid-range phone and lose the visitors a campaign paid for.</p>
+  </section>
+  <section aria-labelledby="build">
+    <h2 id="build">What we built</h2>
+    <p>We built a launch site for a fictional e-bike. Next.js is used as a static site generator and its runtime is removed at build, leaving three small scripts. A GPU particle system condenses an aurora into the bike, and the page falls back to a CSS and SVG layer without WebGL, with reduced motion, or on a software-only graphics stack. The proof reports what passed and one interaction metric that missed.</p>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured proof</h2>
+    <dl class="case-meta">
+      <div><dt>Commit</dt><dd class="mono">ac53b43</dd></div>
+      <div><dt>Generated</dt><dd><time datetime="2026-12-01T06:43:14.591Z">2026-12-01</time></dd></div>
+      <div><dt>Environment</dt><dd>Local static export served by scripts/serve.mjs. Lighthouse simulated mobile, median per metric. Lighthouse headless Chrome has no GPU, so the page serves its CSS/SVG layer there (WebGL is skipped when only a software rasteriser exists); the WebGL path is measured separately through ?gl=force in the INP and frame metrics. Machine-noise control run just before this proof: Ledgerline / scored Lighthouse mobile 97 (TBT 156 ms); its own committed proof is 98.</dd></div>
+    </dl>
+    <div class="case-cards">
+        <div class="case-card card">
+          <h3>Tests</h3>
+          <dl class="case-metrics">
+            <div><dt>Unit</dt><dd>31</dd></div>
+            <div><dt>End-to-end</dt><dd>24</dd></div>
+            <div><dt>Passed</dt><dd>55</dd></div>
+            <div><dt>Failed</dt><dd>0</dd></div>
+            <div><dt>Line coverage</dt><dd>77.46%</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Lighthouse mobile median</h3>
+          <dl class="case-metrics">
+            <div><dt>Runs</dt><dd>5</dd></div>
+            <div><dt>Performance</dt><dd>100</dd></div>
+            <div><dt>Accessibility</dt><dd>100</dd></div>
+            <div><dt>Best practices</dt><dd>100</dd></div>
+            <div><dt>SEO</dt><dd>not run</dd></div>
+            <div><dt>Largest Contentful Paint (LCP)</dt><dd>1.36 s</dd></div>
+            <div><dt>Cumulative Layout Shift (CLS)</dt><dd>0.005616034</dd></div>
+            <div><dt>Total Blocking Time</dt><dd>0 ms</dd></div>
+            <div><dt>JavaScript (gzip)</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Security</h3>
+          <dl class="case-metrics">
+            <div><dt>Header checks true</dt><dd>6</dd></div>
+            <div><dt>Header checks false</dt><dd>0</dd></div>
+            <div><dt>npm audit high or critical</dt><dd>0</dd></div>
+            <div><dt>Semgrep findings</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+    </div>
+    <div class="case-card card">
+      <h3>Showcase metrics</h3>
+      <dl class="case-domain">
+          <div class="case-domain-row">
+            <dt>Inp Ms Throttled</dt>
+            <dd class="mono">232 ms</dd>
+            <dd class="case-method">With WebGL forced on through ?gl=force on this GPU-less machine (software rasteriser, a pessimistic floor). Nearest-rank p98 of the maximum duration per Event Timing interaction ID at 4× CDP CPU throttle. 13 IDs reported at the 16 ms threshold during wheel scrolling, theme clicks and gallery drag and keys. Wheel events do not contribute interaction IDs.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Inp Ms Throttled No Webgl</dt>
+            <dd class="mono">296 ms</dd>
+            <dd class="case-method">Same scripted run on the plain URL. On this GPU-less machine WebGL is skipped there (software rasteriser), so this is the CSS/SVG layer that visitors without a GPU get. At 4× CDP CPU throttle.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Particle Count</dt>
+            <dd class="mono">40,000 particles</dd>
+            <dd class="case-method">Configured default exported by src/gl/boot.ts before the quality governor. Desktop pool.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Particle Count Mobile</dt>
+            <dd class="mono">15,000 particles</dd>
+            <dd class="case-method">Configured default exported by src/gl/boot.ts before the quality governor. Narrow viewport or coarse pointer pool.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Js Kb Initial Gz</dt>
+            <dd class="mono">2.71 KiB</dd>
+            <dd class="case-method">Read from postbuild. Sums default Node gzip sizes of published files, divided by 1024 and reported to two decimal places. Initial entry and static imports.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Js Kb Total Gz</dt>
+            <dd class="mono">9.58 KiB</dd>
+            <dd class="case-method">Read from postbuild. Sums default Node gzip sizes of published files, divided by 1024 and reported to two decimal places. All published JavaScript, including the lazy WebGL chunk and worker.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Fps Desktop Median</dt>
+            <dd class="mono">59.880239521 fps</dd>
+            <dd class="case-method">Reciprocal of median requestAnimationFrame interval over 6 s of scripted wheel scrolling at a desktop viewport. Unthrottled headless Chromium on this laptop. Frame cadence depends on this hardware and headless rendering. WebGL runs through ?gl=force on this GPU-less machine (software rasteriser, a pessimistic floor); WebGL state at start: on.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Webgl Fallback Works</dt>
+            <dd class="mono">true boolean</dd>
+            <dd class="case-method">Passing Playwright check with WebGL disabled. Checks the fallback visuals and every chapter heading.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Reduced Motion Works</dt>
+            <dd class="mono">true boolean</dd>
+            <dd class="case-method">Passing Playwright checks with prefers-reduced-motion. Checks static particles, unpinned chapters, instant theme changes and hidden speed lines.</dd>
+          </div>
+      </dl>
+    </div>
+    <div class="cta">
+      <a class="btn ghost" href="https://shipwright-aurora.netlify.app">Open the live demo</a>
+      <a class="btn ghost" href="https://github.com/saw-rav007/aurora">Read the code</a>
+    </div>
+  </section>
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify it yourself</h2>
+    <p>Run the npm commands from the cloned repository.</p>
+    <pre class="case-commands card"><code>git clone https://github.com/saw-rav007/aurora
+npm ci
+npm test
+npm run proof</code></pre>
+  </section>
+</main>
+</body>
+</html>

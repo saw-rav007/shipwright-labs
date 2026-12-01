@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ledgerline | Shipwright Labs</title>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="work.css">
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body class="case-study">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="../index.html">Shipwright Labs</a>
+    <a class="btn ghost sm" href="../index.html#work">Back to work</a>
+  </nav>
+</header>
+<main class="wrap case-main" id="main">
+  <div class="case-title">
+    <p class="eyebrow">Concept build · synthetic data</p>
+    <h1>Ledgerline</h1>
+  </div>
+  <section aria-labelledby="problem">
+    <h2 id="problem">Problem</h2>
+    <p>Clinic charges, insurer payment notices and bank deposits arrive separately. When a payment is split, late or duplicated, it can be hard to tell what was paid and what needs a closer look.</p>
+  </section>
+  <section aria-labelledby="build">
+    <h2 id="build">What we built</h2>
+    <p>We built a reconciler that links deposits, payment notices and charges and routes uncertain matches for review. The database requires balanced ledger entries, and a verifiable audit trail records changes. The proof uses synthetic records with known errors.</p>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Measured proof</h2>
+    <dl class="case-meta">
+      <div><dt>Commit</dt><dd class="mono">622e449</dd></div>
+      <div><dt>Generated</dt><dd><time datetime="2026-11-30T13:41:07.011Z">2026-11-30</time></dd></div>
+      <div><dt>Environment</dt><dd>local production build (next start) on the dev laptop; Lighthouse 12.6.0 simulated mobile, median of 5 per page, worst page reported; PGlite (embedded Postgres) database; synthetic data</dd></div>
+    </dl>
+    <div class="case-cards">
+        <div class="case-card card">
+          <h3>Tests</h3>
+          <dl class="case-metrics">
+            <div><dt>Unit</dt><dd>315</dd></div>
+            <div><dt>End-to-end</dt><dd>14</dd></div>
+            <div><dt>Passed</dt><dd>329</dd></div>
+            <div><dt>Failed</dt><dd>0</dd></div>
+            <div><dt>Line coverage</dt><dd>94.12%</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Lighthouse mobile median</h3>
+          <dl class="case-metrics">
+            <div><dt>Runs</dt><dd>5</dd></div>
+            <div><dt>Performance</dt><dd>98</dd></div>
+            <div><dt>Accessibility</dt><dd>100</dd></div>
+            <div><dt>Best practices</dt><dd>96</dd></div>
+            <div><dt>SEO</dt><dd>90</dd></div>
+            <div><dt>Largest Contentful Paint (LCP)</dt><dd>2.02 s</dd></div>
+            <div><dt>Cumulative Layout Shift (CLS)</dt><dd>0</dd></div>
+            <div><dt>Total Blocking Time</dt><dd>113 ms</dd></div>
+            <div><dt>JavaScript (gzip)</dt><dd>139.5 KB</dd></div>
+          </dl>
+        </div>
+        <div class="case-card card">
+          <h3>Security</h3>
+          <dl class="case-metrics">
+            <div><dt>Header checks true</dt><dd>7</dd></div>
+            <div><dt>Header checks false</dt><dd>0</dd></div>
+            <div><dt>npm audit high or critical</dt><dd>0</dd></div>
+            <div><dt>Semgrep findings</dt><dd>not run</dd></div>
+          </dl>
+        </div>
+    </div>
+    <div class="case-card card">
+      <h3>Showcase metrics</h3>
+      <dl class="case-domain">
+          <div class="case-domain-row">
+            <dt>Auto Match Precision</dt>
+            <dd class="mono">1 ratio</dd>
+            <dd class="case-method">Fraction of automatic links present in ground truth, rounded down to four decimal places.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Auto Match Recall</dt>
+            <dd class="mono">1 ratio</dd>
+            <dd class="case-method">Fraction of ground-truth links made automatically.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Exception Recall</dt>
+            <dd class="mono">1 ratio</dd>
+            <dd class="case-method">Fraction of ground-truth exceptions found with the expected type and references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Unexpected Exceptions</dt>
+            <dd class="mono">0 count</dd>
+            <dd class="case-method">Count of unexplained exceptions listed by the evaluator, which lists up to 50.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: late deposit outside window</dt>
+            <dd class="mono">5/5 cases</dd>
+            <dd class="case-method">The evaluator found UNMATCHED_REMIT with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: missing deposit</dt>
+            <dd class="mono">3/3 cases</dd>
+            <dd class="case-method">The evaluator found UNMATCHED_REMIT with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: recoupment</dt>
+            <dd class="mono">6/6 cases</dd>
+            <dd class="case-method">The evaluator found RECOUPMENT with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: reversal</dt>
+            <dd class="mono">51/51 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: partial payment</dt>
+            <dd class="mono">102/102 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: denial</dt>
+            <dd class="mono">153/153 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: unknown claim recoverable</dt>
+            <dd class="mono">10/10 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: unknown claim</dt>
+            <dd class="mono">10/10 cases</dd>
+            <dd class="case-method">The evaluator found UNKNOWN_CLAIM with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: ambiguous deposit</dt>
+            <dd class="mono">3/3 cases</dd>
+            <dd class="case-method">The evaluator found AMBIGUOUS_MATCH with the expected references. No candidate was picked.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: lump deposit</dt>
+            <dd class="mono">5/5 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: late era</dt>
+            <dd class="mono">6/6 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: duplicate bank line</dt>
+            <dd class="mono">6/6 cases</dd>
+            <dd class="case-method">The evaluator found DUPLICATE_PAYMENT with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: duplicate era file</dt>
+            <dd class="mono">2/2 cases</dd>
+            <dd class="case-method">Re-import returned already_imported with identical table counts.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: split deposit</dt>
+            <dd class="mono">4/4 cases</dd>
+            <dd class="case-method">All expected links matched automatically without a related exception.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: amount mismatch</dt>
+            <dd class="mono">5/5 cases</dd>
+            <dd class="case-method">The evaluator found AMOUNT_MISMATCH with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Error type: orphan deposit</dt>
+            <dd class="mono">3/3 cases</dd>
+            <dd class="case-method">The evaluator found UNMATCHED_DEPOSIT with the expected references.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Reconcile Seconds</dt>
+            <dd class="mono">3.89 s</dd>
+            <dd class="case-method">fresh in-memory PGlite: full reconcile (match, post ~9k journal entries, exceptions, audit) of the imported 60-day dataset, median of 3 runs on this laptop</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Import Reconcile Seconds</dt>
+            <dd class="mono">7.48 s</dd>
+            <dd class="case-method">fresh in-memory PGlite: import all 122 sample files + full reconcile, median of 3 runs on this laptop</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Tamper Cases Detected</dt>
+            <dd class="mono">220 cases</dd>
+            <dd class="case-method">The audit verifier detected 220 of 220 seeded cases across 11 kinds, including edits, deletions, insertions, reordering and suffix rewrites.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Tamper Cases Total</dt>
+            <dd class="mono">220 cases</dd>
+            <dd class="case-method">Total seeded audit tamper cases, using 20 cases per kind.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Trial Balance Cents</dt>
+            <dd class="mono">0 cents</dd>
+            <dd class="case-method">Total journal debits minus total journal credits after the final reconcile.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Reimport Changed Rows</dt>
+            <dd class="mono">false boolean</dd>
+            <dd class="case-method">Compared table counts before and after re-importing every sample file and reconciling again.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Audit Chain Verified</dt>
+            <dd class="mono">true boolean</dd>
+            <dd class="case-method">Verified the stored audit chain after import and reconciliation.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Rows</dt>
+            <dd class="mono">9,255 rows</dd>
+            <dd class="case-method">Summed 5100 charges, 4041 remittance claims and 114 bank lines.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Journal Entries</dt>
+            <dd class="mono">9,261 entries</dd>
+            <dd class="case-method">Counted journal entries on the final accuracy database.</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Dashboard latency at the ninety-fifth percentile</dt>
+            <dd class="mono">49.67 ms</dd>
+            <dd class="case-method">30 sequential localhost requests to /dashboard on next start</dd>
+          </div>
+          <div class="case-domain-row">
+            <dt>Lighthouse Pages</dt>
+            <dd class="mono">/:99/100, /dashboard:99/100, /exceptions:99/100, /ledger:98/100 scores</dd>
+            <dd class="case-method">Median performance and accessibility scores from five simulated mobile Lighthouse runs per page.</dd>
+          </div>
+      </dl>
+    </div>
+    <div class="cta">
+      <button class="btn ghost" type="button" disabled>Live demo coming</button>
+      <a class="btn ghost" href="https://github.com/saw-rav007/ledgerline">Read the code</a>
+    </div>
+  </section>
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify it yourself</h2>
+    <p>Run the npm commands from the cloned repository.</p>
+    <pre class="case-commands card"><code>git clone https://github.com/saw-rav007/ledgerline
+npm ci
+npm test
+npm run proof</code></pre>
+  </section>
+</main>
+</body>
+</html>

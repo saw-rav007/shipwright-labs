@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qAN3EFGbvkzdpXW1fgLzYkvR5l+xq5w4S42f8C+Icf4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Shipwright Labs</title>
+<meta name="description" content="Shipwright Labs is an AI-native engineering studio. We design and build custom software that is beautiful, fast, secure and correct, including AI agents you can audit.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Shipwright Labs: beautiful, fast, secure, correct software">
+<meta property="og:description" content="Custom web products, data systems and AI features, with performance and security engineered in from the first commit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cf5c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l2 4h14l2-4z'/%3E%3Cpath d='M12 3v14'/%3E%3Cpath d='M12 4l7 10h-7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Sets the saved theme before first paint. Hash-pinned in the CSP: re-hash if you edit it. -->
+<script>(function(){try{var t=localStorage.getItem('swl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Shipwright Labs, home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 4h14l2-4z"/><path d="M12 3v14"/><path d="M12 4l7 10h-7"/></svg>
+      Shipwright Labs
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#pillars">Pillars</a><a href="#agents">Agents</a><a href="#growth">Growth</a><a href="#process">Process</a><a href="#work">Work</a><a href="#engage">Engage</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn primary sm mag" href="#contact">Start<span class="long"> a project</span> <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="kicker"><i></i>AI-native engineering studio</span>
+    <h1 aria-label="Beautiful, fast, secure, correct. Pick all four.">
+      <span class="w d1" aria-hidden="true"><span class="u-design">Beautiful,</span></span>
+      <span class="w d2" aria-hidden="true"><span class="u-perf">fast,</span></span>
+      <span class="w d3" aria-hidden="true"><span class="u-sec">secure,</span></span>
+      <span class="w d4" aria-hidden="true"><span class="u-data">correct.</span></span>
+      <span class="w d5" aria-hidden="true"><span class="serif">Pick all four.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <p class="lede">We design and build <b>custom web products, data systems and AI features</b>, with performance and security engineered in from the first commit, not bolted on before launch.</p>
+        <div class="cta">
+          <a class="btn primary mag" href="#contact">Book a scoping call <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost mag" href="#pillars">How we work</a>
+        </div>
+      </div>
+      <div class="vitals" id="vitals" aria-live="polite">
+        <div class="vitals-head"><span>This page, measured in your browser</span><span class="live">live</span></div>
+        <div class="vitals-grid">
+          <div class="vital" data-k="lcp"><div class="k">LCP</div><div class="v">—</div><div class="bar"><i></i></div></div>
+          <div class="vital" data-k="inp"><div class="k">INP*</div><div class="v">—</div><div class="bar"><i></i></div></div>
+          <div class="vital" data-k="cls"><div class="k">CLS</div><div class="v">—</div><div class="bar"><i></i></div></div>
+          <div class="vital" data-k="kb"><div class="k">Weight</div><div class="v">—</div><div class="bar"><i></i></div></div>
+        </div>
+        <p class="vitals-note">Real numbers from the browser's Performance APIs, with a WebGL hero running. *INP: your slowest interaction so far. Click anything.</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</div>
+
+<div class="marquee" aria-label="Capabilities">
+  <div class="track">
+    <span>Next.js</span><span>TypeScript</span><span>Node</span><span>Postgres</span><span>pgvector</span><span>WebGL &amp; shaders</span><span>Design systems</span><span>Core Web Vitals</span><span>OWASP Top 10</span><span>OWASP LLM Top 10</span><span>CSP &amp; headers</span><span>Double-entry ledgers</span><span>Audit trails</span><span>LLM evals</span><span>Playwright</span><span>GitHub Actions</span>
+    <span aria-hidden="true">Next.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node</span><span aria-hidden="true">Postgres</span><span aria-hidden="true">pgvector</span><span aria-hidden="true">WebGL &amp; shaders</span><span aria-hidden="true">Design systems</span><span aria-hidden="true">Core Web Vitals</span><span aria-hidden="true">OWASP Top 10</span><span aria-hidden="true">OWASP LLM Top 10</span><span aria-hidden="true">CSP &amp; headers</span><span aria-hidden="true">Double-entry ledgers</span><span aria-hidden="true">Audit trails</span><span aria-hidden="true">LLM evals</span><span aria-hidden="true">Playwright</span><span aria-hidden="true">GitHub Actions</span>
+  </div>
+</div>
+
+<!-- ============ PILLARS ============ -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">Four pillars</div>
+        <h2 class="rv">Most teams pick two. <span class="serif">We engineer all four.</span></h2>
+      </div>
+      <p class="section-sub rv">Pretty sites that are slow, fast apps that leak data, dashboards with numbers nobody trusts. Each pillar has a test, a budget and a report, on every project.</p>
+    </div>
+
+    <div class="pillars">
+      <article class="card pillar p-design rv">
+        <div class="num"><span>01 / Design</span><span>Experience</span></div>
+        <h3>Interfaces people remember</h3>
+        <p>Motion-rich, themeable, accessible UI built as a design system in code, not a static mock that dies in handoff.</p>
+        <div class="outcome">Brand trust and demos that close</div>
+        <div class="viz">
+          <div class="dz">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="swatches" role="group" aria-label="Preview a theme">
+              <button class="swatch sw-a" type="button" data-theme-set="dark" aria-pressed="false"><i></i>Night</button>
+              <button class="swatch sw-b" type="button" data-theme-set="light" aria-pressed="false"><i></i>Day</button>
+              <button class="swatch sw-c" type="button" data-theme-set="system" aria-pressed="false"><i></i>System</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card pillar p-perf rv">
+        <div class="num"><span>02 / Performance</span><span>Moat</span></div>
+        <h3>Fast is a feature you can measure</h3>
+        <p>Budgets for LCP, INP, CLS and JS size enforced in CI, so animation never costs you conversions.</p>
+        <div class="outcome">More revenue from the same traffic</div>
+        <div class="viz">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="50" fill="none" stroke-width="8"/><circle class="arc" id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke-width="8"/></svg>
+            <div class="read" id="gaugeRead"><b>—</b>this page's LCP<br>budget: under 2.0 s</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card pillar p-sec rv">
+        <div class="num"><span>03 / Security</span><span>Moat</span></div>
+        <h3>Secure by default, tested like an attacker would</h3>
+        <p>OWASP Top 10 and OWASP LLM Top 10 (2026) checks, strict headers, secrets hygiene and authorization tests in every pipeline.</p>
+        <div class="outcome">Pass security reviews, win bigger customers</div>
+        <div class="viz">
+          <div class="scan" id="scan" aria-hidden="true">
+            <div class="beam"></div>
+            <div class="ln"><b>✓</b>content-security-policy: strict</div>
+            <div class="ln"><b>✓</b>authz: every route has a test</div>
+            <div class="ln"><b>✓</b>secrets: none in repo or bundle</div>
+            <div class="ln"><b>✓</b>llm01 prompt injection: suite</div>
+            <div class="ln"><b>✓</b>deps: no known high CVEs</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card pillar p-data rv">
+        <div class="num"><span>04 / Data integrity</span><span>Proof</span></div>
+        <h3>Numbers you can stake a decision on</h3>
+        <p>Double-entry ledgers, idempotent imports, reconciliation and tamper-evident audit logs. Try it: edit a record and watch the chain break.</p>
+        <div class="outcome">Audit-ready data, fewer finance hours</div>
+        <div class="viz">
+          <div class="chain">
+            <div class="blocks" id="blocks"></div>
+            <div class="chain-ctl">
+              <span class="state" id="chainState">verifying…</span>
+              <button class="chip-btn" type="button" id="tamper">Tamper with block 2</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section id="agents">
+  <div class="wrap gate-wrap">
+    <div>
+      <div class="eyebrow rv">AI agents</div>
+      <h2 class="rv">AI agents <span class="serif">you can audit.</span></h2>
+      <p class="section-sub rv">We build agents for real operational work (support triage, invoice and document intake, assistants over your own data, MCP connectors) and harden the ones you already have. Every decision is traceable, anything consequential waits for a human, and cost and latency are measured per task.</p>
+      <ul class="gate-list asks rv">
+        <li class="gl-perf"><span><b>Can we afford it, and how long will users wait?</b> p95 latency and cost per accepted task, failures and retries included, with a spend ceiling per run.</span></li>
+        <li class="gl-sec"><span><b>What may it do, and who approves more?</b> A permission matrix enforced in code, deny and approval tests, a rollback switch.</span></li>
+        <li class="gl-data"><span><b>Where did that number come from?</b> Source references, deterministic checks before any write, idempotent posting, a tamper-evident record.</span></li>
+        <li class="gl-des"><span><b>Can an operator review it quickly?</b> A review queue with the evidence beside each draft: approve, edit or reject.</span></li>
+      </ul>
+      <div class="cta-row rv"><a class="btn primary mag" href="#contact">Scope a one-workflow pilot <span aria-hidden="true">&rarr;</span></a></div>
+    </div>
+    <div class="card scorecard rv" role="group" aria-label="Agent release scorecard format">
+      <div class="sc-head"><span>agent release scorecard</span><span class="sc-tag">format &middot; you agree the targets</span></div>
+      <dl>
+        <div><dt>Valid tasks completed correctly</dt><dd>&ge; agreed target <small>held-out cases</small></dd></div>
+        <div><dt>Unauthorised or invalid writes committed</dt><dd class="z">0 <small>release blocker</small></dd></div>
+        <div><dt>Consequential actions without approval</dt><dd class="z">0 <small>release blocker</small></dd></div>
+        <div><dt>Duplicate writes after replay</dt><dd class="z">0 <small>idempotency test</small></dd></div>
+        <div><dt>p95 latency, end to end</dt><dd>measured <small>signed limit</small></dd></div>
+        <div><dt>Cost per accepted task</dt><dd>measured <small>incl. failures and retries</small></dd></div>
+        <div><dt>Decisions traceable to evidence</dt><dd>100% <small>of attempted writes</small></dd></div>
+      </dl>
+      <p class="sc-foot">You own the fixtures and can rerun the report after every model, prompt or code change. If a pilot misses its target it stays in draft or shadow mode, and you keep the scorecard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROWTH ============ -->
+<section id="growth">
+  <div class="wrap growth">
+    <div class="sticky">
+      <div class="eyebrow rv">Business outcomes</div>
+      <h2 class="rv">Engineering that shows up <span class="serif">on the P&amp;L.</span></h2>
+      <p class="section-sub rv">Every pillar maps to a number your business already tracks. We agree that number at the start and report against it at the end.</p>
+    </div>
+    <div>
+      <div class="g-item rv" data-c="perf">
+        <span class="n">01</span>
+        <h3>Speed → conversion <em>/ performance</em></h3>
+        <p>We profile real-user interactions, cut main-thread work and ship only the JavaScript a page needs.</p>
+        <div class="stat st-perf">Shopify's 2026 analysis of its own stores linked slower LCP and slower INP to lower conversion, even after controlling for load time.<span class="src">Industry data · <a href="https://shopify.com/enterprise/blog/store-speed-conversion" rel="noopener" target="_blank">Shopify</a></span></div>
+      </div>
+      <div class="g-item rv">
+        <span class="n">02</span>
+        <h3>Security → bigger deals <em>/ security</em></h3>
+        <p>Security questionnaires stop being a blocker: we build with the controls reviewers ask for and hand over the evidence.</p>
+        <div class="stat st-sec">67% of organisations surveyed say they need more support to manage growing compliance requirements.<span class="src">Industry data · <a href="https://www.watchguard.com/de/wgrd-news/blog/smb-cybersecurity-spending-rises-zero-trust-secure-access-now-essential" rel="noopener" target="_blank">WatchGuard</a></span></div>
+      </div>
+      <div class="g-item rv">
+        <span class="n">03</span>
+        <h3>Integrity → fewer finance hours <em>/ data</em></h3>
+        <p>Automated reconciliation and exception queues replace spreadsheet matching, and every number has an audit trail.</p>
+        <div class="stat st-data">Over a third of healthcare finance teams name inconsistent data across systems as their biggest reconciliation pain.<span class="src">Industry data · <a href="https://hfma.org/technology/automated-payment-reconciliation-emerges-as-critical-gap-in-healthcare-revenue-cycle" rel="noopener" target="_blank">HFMA, 2026</a></span></div>
+      </div>
+      <div class="g-item rv">
+        <span class="n">04</span>
+        <h3>Auditable agents → safe automation <em>/ agents</em></h3>
+        <p>Hand real work to an agent knowing what it's allowed to do, what each task costs, and where every decision came from. Start read-only or draft-only, and widen its permissions only when the scorecard says so.</p>
+        <div class="stat st-design">Gartner forecasts that over 40% of agentic AI projects will be cancelled by the end of 2027, citing cost, unclear value and weak risk controls.<span class="src">Industry forecast · <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener" target="_blank">Gartner, 2025</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">Process</div>
+        <h2 class="rv">One engineer <span class="serif">owns your release.</span></h2>
+      </div>
+      <p class="section-sub rv">Five stages, each with a written output you keep. No black boxes, no surprise invoices.</p>
+    </div>
+    <div class="process" id="processLine">
+      <div class="prog" aria-hidden="true"></div>
+      <div class="step rv"><div class="n">01</div><h3>Discover</h3><p>Audit what exists, agree the business metric and the perf and security budgets.</p><div class="who"><span class="tag hu">human</span></div></div>
+      <div class="step rv"><div class="n">02</div><h3>Design</h3><p>Prototype in code: motion, themes and design system, tested on real devices.</p><div class="who"><span class="tag hu">human</span><span class="tag ai">ai-assisted</span></div></div>
+      <div class="step rv"><div class="n">03</div><h3>Build</h3><p>AI coding agents draft independent pieces in parallel; the founder reviews, integrates and signs off. Tests are written alongside the code, never after.</p><div class="who"><span class="tag ai">ai-drafted</span><span class="tag hu">human-reviewed</span></div></div>
+      <div class="step rv"><div class="n">04</div><h3>Prove</h3><p>Performance, security and integrity report with reproducible numbers before go-live.</p><div class="who"><span class="tag hu">human</span><span class="tag ai">automated</span></div></div>
+      <div class="step rv"><div class="n">05</div><h3>Run</h3><p>Monitoring, patching and perf budgets that stop regressions from shipping.</p><div class="who"><span class="tag ai">automated</span><span class="tag hu">on-call</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATE ============ -->
+<section id="gate">
+  <div class="wrap gate-wrap">
+    <div>
+      <div class="eyebrow rv">The release gate</div>
+      <h2 class="rv">Nothing ships <span class="serif">until it passes.</span></h2>
+      <p class="section-sub rv">Every pull request on every project runs the same gate. If a check fails, the release waits, whoever is asking.</p>
+      <ul class="gate-list rv">
+        <li class="gl-des"><span><b>Experience:</b> visual regression, accessibility (axe), reduced-motion paths.</span></li>
+        <li class="gl-perf"><span><b>Performance:</b> Lighthouse CI budgets, bundle size limits, slow-query checks.</span></li>
+        <li class="gl-sec"><span><b>Security:</b> SAST, dependency audit, DAST baseline, LLM attack suite, secret scan.</span></li>
+        <li class="gl-data"><span><b>Integrity:</b> property-based tests, migration dry-runs, reconciliation checks.</span></li>
+        <li class="gl-sec"><span><b>Agents:</b> task evals on held-out cases, deny and approval tests, cost and latency budgets.</span></li>
+      </ul>
+    </div>
+    <div class="term rv" aria-label="Example release gate run (illustrative)">
+      <div class="top"><i></i><i></i><i></i><span>release-gate · illustrative run</span></div>
+      <pre id="termOut"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">Showcase</div>
+        <h2 class="rv">Concept builds, <span class="serif">real engineering.</span></h2>
+      </div>
+      <p class="section-sub rv">Fictional brands, production-grade code. Each one ships with a public repo and a proof panel you can reproduce. Client work appears here only with permission.</p>
+    </div>
+    <div class="work">
+      <article class="card proj w-lg rv p-design">
+        <div class="art"><div class="art-aurora"></div><div class="art-aurora-lines"></div><div class="art-word">Aurora</div></div>
+        <div class="body">
+          <div class="meta"><span>Concept · launch site</span><span>built · deploy pending</span></div>
+          <h3>Aurora</h3>
+          <p>An immersive product launch for a fictional e-bike brand: a WebGL particle hero, scroll-driven chapters and a three-theme engine, inside a tiny script budget. Measured honestly: Lighthouse, loading and layout pass; interaction latency misses its 200 ms target (232 ms), and the <a href="work/aurora.html">case study</a> shows why.</p>
+          <div class="pills"><span class="pill u-design">design</span><span class="pill u-perf">performance</span></div>
+          <div class="proof"><div><b>100</b>Lighthouse mobile</div><div><b>9.58KB</b>JavaScript, gzipped, all of it</div><div><b>1.36s</b>LCP, simulated mobile</div></div>
+        </div>
+      </article>
+      <article class="card proj w-lg rv p-perf">
+        <div class="art"><div class="art-prism"></div><div class="art-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="meta"><span>Concept · storefront</span><span>built · deploy pending</span></div>
+          <h3>Prism</h3>
+          <p>A headless storefront with a runtime theme engine (three brands, one codebase) and instant filtering over 10,000 synthetic products. Measured honestly: interaction speed and accessibility pass; simulated mobile loading of the listing page misses its 2.0 s target (2.48 s), and the <a href="work/prism.html">case study</a> shows the runs.</p>
+          <div class="pills"><span class="pill u-design">design</span><span class="pill u-perf">performance</span></div>
+          <div class="proof"><div><b>40ms</b>INP at 4× CPU throttle</div><div><b>96</b>Lighthouse mobile, lowest page</div><div><b>140</b>KB JavaScript, gzipped</div></div>
+        </div>
+      </article>
+      <article class="card proj w-sm rv p-data">
+        <div class="art art-ledger" aria-hidden="true">
+          <div class="row"><b>DEP 11/03</b><span>$4,812.40</span><span class="m">matched</span></div>
+          <div class="row"><b>ERA 7731</b><span>$4,812.40</span><span class="m">matched</span></div>
+          <div class="row"><b>DEP 11/04</b><span>$1,209.00</span><span class="x">short $40</span></div>
+          <div class="row"><b>ERA 7740</b><span>$1,249.00</span><span class="x">exception</span></div>
+          <div class="row"><b>DEP 11/05</b><span>$2,330.15</span><span class="m">matched</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>Concept · fintech / health</span><span>built · deploy pending</span></div>
+          <h3>Ledgerline</h3>
+          <p>Clinic payment reconciliation: bank deposits ↔ payer remittances ↔ charges, on a double-entry ledger with a hash-chained audit log. Measured on 9,255 synthetic rows with 16 kinds of injected errors.</p>
+          <div class="pills"><span class="pill u-data">data integrity</span></div>
+          <div class="proof"><div><b>100%</b>injected errors caught</div><div><b>220/220</b>tamper cases detected</div><div><b>98</b>Lighthouse mobile</div></div>
+        </div>
+      </article>
+      <article class="card proj w-sm rv p-data">
+        <div class="art art-trace" aria-hidden="true">
+          <div class="ev"><i></i>invoice.received<span>sha 9f2c…</span></div>
+          <div class="ev"><i></i>fields.proposed[7]<span>sha 1a7e…</span></div>
+          <div class="ev"><i></i>check.total_mismatch<span>sha 77d0…</span></div>
+          <div class="ev"><i></i>human.approved<span>sha c41b…</span></div>
+          <div class="ev"><i></i>evidence.export<span>sha e09a…</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>Concept · AI agents</span><span>built · deploy pending</span></div>
+          <h3>TraceBook</h3>
+          <p>An invoice-intake agent you can audit: it proposes fields with evidence, code checks the sums and duplicates, a human approves, and every decision lands in a tamper-evident log with an exportable evidence pack. Measured with a mock extraction model on synthetic invoices.</p>
+          <div class="pills"><span class="pill u-data">data integrity</span><span class="pill u-sec">security</span></div>
+          <div class="proof"><div><b>0/78</b>invalid invoices posted</div><div><b>120/120</b>valid invoices posted correctly</div><div><b>1000/1000</b>tamper cases detected</div></div>
+        </div>
+      </article>
+      <article class="card proj w-sm rv p-sec">
+        <div class="art art-bulwark" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <div class="body">
+          <div class="meta"><span>Concept · AI security</span><span>built · deploy pending</span></div>
+          <h3>Bulwark</h3>
+          <p>A deliberately vulnerable AI support agent, attacked by an automated OWASP LLM Top 10 (2026) suite, then hardened, with a before/after report and benign tasks that must still pass. Tested against a worst-case, deliberately gullible model.</p>
+          <div class="pills"><span class="pill u-sec">security</span><span class="pill u-perf">performance</span></div>
+          <div class="proof"><div><b>24 → 0</b>attacks succeeding, before → after</div><div><b>22/22</b>normal tasks still pass</div><div><b>17ms</b>guard overhead, p95</div></div>
+        </div>
+      </article>
+    </div>
+    <p class="work-note">Numbers marked "target" are budgets a build must meet. Unmarked numbers are measured by the project's own <code>npm run proof</code> on synthetic data (Ledgerline: commit 622e449; Bulwark: commit 3b145bf; TraceBook: commit 1a45508; Prism: commit 491acbb; Aurora: commit ac53b43; 30 Nov–1 Dec 2026).</p>
+  </div>
+</section>
+
+<!-- ============ ENGAGE ============ -->
+<section id="engage">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">Engagements</div>
+        <h2 class="rv">Start small. <span class="serif">Prove it. Then build.</span></h2>
+      </div>
+      <p class="section-sub rv">Every engagement begins with a fixed-price audit you can act on even if you never hire us again. Prices in USD.</p>
+    </div>
+    <div class="eng">
+      <article class="card tier rv">
+        <span class="lbl">01 · Audit</span>
+        <h3>Performance, Security, Data or Agent Readiness Review</h3>
+        <div class="price">$300–900 <small>/ fixed</small></div>
+        <ul><li>Field + lab measurements, or a threat model</li><li>Top 10 issues ranked by business impact</li><li>A written fix plan you keep</li><li>3–5 days</li></ul>
+      </article>
+      <article class="card tier feature rv">
+        <span class="lbl">02 · Sprint or build</span>
+        <h3>Fix Sprint → Custom Build</h3>
+        <div class="price">$1.5k–25k <small>/ milestones</small></div>
+        <ul><li>Fix sprints from $1.5k, builds from $5k</li><li>Agent pilots from $5k: one workflow, a scorecard you can rerun</li><li>Design, build, test, deploy to your cloud</li><li>Before/after proof report</li><li>1–10 weeks, fixed scope</li></ul>
+      </article>
+      <article class="card tier rv">
+        <span class="lbl">03 · Care</span>
+        <h3>Run &amp; Improve</h3>
+        <div class="price">$1k–3k <small>/ month</small></div>
+        <ul><li>Monitoring, patching, dependency updates</li><li>Perf and security budgets kept green</li><li>Small features, eval reruns on model or prompt changes</li><li>Monthly report</li></ul>
+      </article>
+    </div>
+    <div class="included rv"><span class="tag">you own the code &amp; keys</span><span class="tag">tests + CI included</span><span class="tag">runbook + handover</span><span class="tag">14-day warranty</span><span class="tag">daily written updates</span><span class="tag">US · UK · UAE · EU overlap</span></div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section id="about">
+  <div class="wrap founder">
+    <div>
+      <div class="eyebrow rv">Founder-led</div>
+      <p class="quote rv">You talk to the engineer who <span class="serif">owns your code</span>, not an account manager.</p>
+      <div class="sig rv"><span class="av" aria-hidden="true">SR</span><span><b>Saurav Ranjan</b>Founder &amp; lead engineer · 5+ years building production software</span></div>
+    </div>
+    <div class="card stack rv">
+      <h3>Product</h3><div class="grp"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node</span><span class="tag">WebGL</span><span class="tag">Tailwind</span></div>
+      <h3>Data</h3><div class="grp"><span class="tag">Postgres</span><span class="tag">pgvector</span><span class="tag">Drizzle</span><span class="tag">event sourcing</span><span class="tag">ledgers</span></div>
+      <h3>AI</h3><div class="grp"><span class="tag">OpenAI</span><span class="tag">Anthropic</span><span class="tag">Gemini</span><span class="tag">RAG</span><span class="tag">evals</span><span class="tag">guardrails</span></div>
+      <h3>Ship &amp; secure</h3><div class="grp"><span class="tag">Playwright</span><span class="tag">GitHub Actions</span><span class="tag">Semgrep</span><span class="tag">OWASP ZAP</span><span class="tag">Sentry</span><span class="tag">Vercel / AWS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="contact" class="final">
+  <div class="wrap">
+    <div class="eyebrow rv">Next step</div>
+    <h2 class="rv">Let's build the <span class="serif">right thing,</span> right.</h2>
+    <p class="section-sub rv">Two lines about what you're building or fixing is enough. You'll get a written reply with a suggested first step within one working day.</p>
+    <div class="cta rv">
+      <!-- TODO(user): replace with your real contact links before publishing -->
+      <a class="btn primary mag" href="mailto:hello@example.com">Email the studio <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn ghost mag" href="#" rel="noopener">LinkedIn</a>
+      <a class="btn ghost mag" href="#" rel="noopener">Upwork</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Shipwright Labs · Founder-led engineering studio</span>
+    <span>This site: no trackers, no cookies, strict CSP.</span>
+  </div>
+</footer>
+</body>
+</html>
